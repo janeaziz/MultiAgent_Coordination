@@ -1,16 +1,56 @@
-from Fournisseur import Fournisseur
 from Acheteur import Acheteur
+from Fournisseur import Fournisseur
+from Coalition import CoalitionAcheteurs
 
-# Création des agents
-fournisseur1 = Fournisseur(1, {"Billet Lyon-Paris": 220, "Billet Lyon-Dubai": 500}, contraintes={})
-acheteur1 = Acheteur(1, budget=200, preferences=["Billet Lyon-Paris"], contraintes={})
+# Créer les acheteurs
+a1 = Acheteur(1, 200, ["Billet Lyon-Paris"], {
+    "destination": "Paris",
+    "dates": ("2024-04-15", "2024-04-20"),
+    "compagnies_preferees": ["Air France"],
+    "compagnies_refusées": []
+})
 
-# Processus de négociation
-preferences, budget = acheteur1.exprimer_demande()  # L'acheteur exprime son besoin
-offres = fournisseur1.recevoir_demande(preferences, budget)  # Le fournisseur propose une offre
-acheteur1.recevoir_offres(offres)  # L'acheteur reçoit les offres
+a2 = Acheteur(2, 180, ["Billet Lyon-Paris"], {
+    "destination": "Paris",
+    "dates": ("2024-04-15", "2024-04-20"),
+    "compagnies_preferees": ["Air France"],
+    "compagnies_refusées": []
+})
 
-# L'acheteur négocie si nécessaire
-service, prix_proposé = acheteur1.négocier()
-if service:
-    fournisseur1.répondre_négociation(service, prix_proposé)  # Le fournisseur répond à la négociation
+a3 = Acheteur(3, 220, ["Billet Lyon-Paris"], {
+    "destination": "Paris",
+    "dates": ("2024-04-15", "2024-04-20"),
+    "compagnies_preferees": ["Air France"],
+    "compagnies_refusées": []
+})
+
+# Créer un fournisseur
+fournisseur = Fournisseur(1, {
+    "Billet Lyon-Paris": 200,
+    "Billet Lyon-Dubai": 500
+}, contraintes={})
+
+# Former la coalition
+coalition = CoalitionAcheteurs([a1, a2, a3])
+demande = coalition.exprimer_demande_commune()
+
+# Fournisseur répond à la demande
+offres = fournisseur.recevoir_demande(demande["destination"], demande["nb_billets"])
+coalition.recevoir_offres(offres)
+
+# Négociation initiale
+service, prix_proposé, nb_billets = coalition.négocier_groupe()
+
+# Récupérer les infos côté fournisseur
+prix_unitaire_min = fournisseur.services[service]
+prix_unitaire_initial = round(prix_unitaire_min * 1.25)
+prix_total_initial = prix_unitaire_initial * nb_billets
+
+# Lancer négociation dynamique
+fournisseur.négocier_avec_coalition(
+    service,
+    nb_billets,
+    prix_total_initial,
+    prix_unitaire_min,
+    prix_proposé
+)
