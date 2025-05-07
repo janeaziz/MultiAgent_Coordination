@@ -27,31 +27,53 @@ class Fournisseur(Agent):
         else:
             print(f"❌ Fournisseur refuse : minimum = {total_min}€, proposition = {prix_total_proposé}€")
 
-    def négocier_avec_coalition(self, service, nb_billets, prix_initial, prix_min, prix_représentant):
+    def négocier_avec_coalition(self, service, nb_billets, prix_initial, prix_min, prix_représentant, coalition):
         print(f"\n📨 Négociation entre Fournisseur (dur en affaires) et Représentant pour {nb_billets} billets ({service})")
         offre_fournisseur = prix_initial
         proposition = prix_représentant
         prix_min_total = prix_min * nb_billets
 
         tour = 1
+        max_tours = 6
+
         while True:
-            print(f"\n🌀 Tour {tour}")
+            print(f"\n🔁 Tour {tour}")
             print(f"Fournisseur propose : {offre_fournisseur}€")
             print(f"Représentant propose : {proposition}€")
 
-            if proposition >= prix_min_total:
-                if proposition >= offre_fournisseur:
-                    print(f"✅ Accord trouvé à {proposition}€ !")
-                    break
-                else:
-                    # Fournisseur "dur" : baisse de 5% max par tour
-                    nouvelle_proposition = round(offre_fournisseur * 0.95)
-                    if nouvelle_proposition < prix_min_total:
-                        print(f"❌ Fournisseur refuse de descendre sous {prix_min_total}€ (prix min atteint)")
-                        break
-                    else:
-                        offre_fournisseur = nouvelle_proposition
-                        tour += 1
-            else:
-                print(f"❌ Rejet : la proposition {proposition}€ est en dessous du minimum total {prix_min_total}€")
+            if proposition >= offre_fournisseur:
+                print(f"✅ Accord trouvé à {proposition}€ !")
                 break
+
+            if offre_fournisseur <= prix_min_total:
+                print(f"❌ Fournisseur refuse de descendre sous {prix_min_total}€ (prix min atteint)")
+                break
+
+            # Prévoir la future proposition du représentant
+            prochaine_proposition = coalition.calculer_prochaine_offre()
+
+            # Si le fournisseur propose déjà un meilleur prix, on accepte
+            if offre_fournisseur <= prochaine_proposition:
+                print(f"✅ Accord trouvé à {offre_fournisseur}€ (avant nouvelle proposition du représentant) !")
+                break
+
+            # Sinon, on met à jour la proposition du représentant
+            nouvelle_proposition = prochaine_proposition
+            if nouvelle_proposition is None or coalition.tour_actuel >= coalition.nb_tours_max:
+                print("⏳ Nombre max de tours atteint ou offre impossible.")
+                break
+
+            print(f"🔁 Tour {tour + 1} : nouvelle proposition = {nouvelle_proposition}€")
+            proposition = nouvelle_proposition
+            coalition.offre_actuelle = nouvelle_proposition
+            coalition.tour_actuel += 1
+
+            # Fournisseur baisse un peu sa propre proposition
+            nouvelle_offre_fournisseur = round(offre_fournisseur * 0.95)
+            if nouvelle_offre_fournisseur < prix_min_total:
+                print(f"❌ Fournisseur refuse de descendre sous {prix_min_total}€ (prix min atteint)")
+                break
+
+            offre_fournisseur = nouvelle_offre_fournisseur
+            tour += 1
+
