@@ -43,11 +43,11 @@ class Fournisseur(Agent):
 
             if proposition >= offre_fournisseur:
                 print(f"✅ Accord trouvé à {proposition}€ !")
-                break
+                return proposition  # <- retour si accord immédiat
 
             if offre_fournisseur <= prix_min_total:
                 print(f"❌ Fournisseur refuse de descendre sous {prix_min_total}€ (prix min atteint)")
-                break
+                return None  # <- refus ferme
 
             # Prévoir la future proposition du représentant
             prochaine_proposition = coalition.calculer_prochaine_offre()
@@ -55,13 +55,13 @@ class Fournisseur(Agent):
             # Si le fournisseur propose déjà un meilleur prix, on accepte
             if offre_fournisseur <= prochaine_proposition:
                 print(f"✅ Accord trouvé à {offre_fournisseur}€ (avant nouvelle proposition du représentant) !")
-                break
+                return offre_fournisseur  # <- retour si offre fournisseur est bonne
 
             # Sinon, on met à jour la proposition du représentant
             nouvelle_proposition = prochaine_proposition
             if nouvelle_proposition is None or coalition.tour_actuel >= coalition.nb_tours_max:
                 print("⏳ Nombre max de tours atteint ou offre impossible.")
-                break
+                return None  # <- échec de la négociation
 
             print(f"🔁 Tour {tour + 1} : nouvelle proposition = {nouvelle_proposition}€")
             proposition = nouvelle_proposition
@@ -72,8 +72,6 @@ class Fournisseur(Agent):
             nouvelle_offre_fournisseur = round(offre_fournisseur * 0.95)
             if nouvelle_offre_fournisseur < prix_min_total:
                 print(f"❌ Fournisseur refuse de descendre sous {prix_min_total}€ (prix min atteint)")
-                break
-
+                return None  # <- refus ferme
             offre_fournisseur = nouvelle_offre_fournisseur
             tour += 1
-
