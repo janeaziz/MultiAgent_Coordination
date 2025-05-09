@@ -52,6 +52,11 @@ class Fournisseur(Agent):
             # Prévoir la future proposition du représentant
             prochaine_proposition = coalition.calculer_prochaine_offre()
 
+            if prochaine_proposition is None:
+                print("⏳ Le représentant ne peut plus améliorer son offre (plafond atteint).")
+                return None
+
+
             # Si le fournisseur propose déjà un meilleur prix, on accepte
             if offre_fournisseur <= prochaine_proposition:
                 print(f"✅ Accord trouvé à {offre_fournisseur}€ (avant nouvelle proposition du représentant) !")
