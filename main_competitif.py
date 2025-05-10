@@ -68,6 +68,6 @@ for acheteur in acheteurs:
                     break  # ← On peut arrêter après 1 accord réussi
 
     if meilleur_accord:
-        print(f"✅ Acheteur {acheteur.id} achète à {meilleur_fournisseur.id=} pour {meilleur_accord}€")
+        print(f" Acheteur {acheteur.id} achète à {meilleur_fournisseur.id=} pour {meilleur_accord}€")
     else:
-        print(f"❌ Acheteur {acheteur.id} n’a pas trouvé d’accord.")
+        print(f" Acheteur {acheteur.id} n’a pas trouvé d’accord.")

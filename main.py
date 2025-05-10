@@ -47,7 +47,7 @@ fournisseurs = [fournisseur1, fournisseur2, fournisseur3]
 tous_les_acheteurs = [a1, a2, a3]
 builder = IDPCoalitionBuilder(tous_les_acheteurs)
 coalition_opt = builder.trouver_meilleure_coalition()
-print("\U00002705 Coalition choisie automatiquement (IDP):", [a.id for a in coalition_opt])
+print(" Coalition choisie automatiquement (IDP):", [a.id for a in coalition_opt])
 
 coalition = CoalitionAcheteurs(coalition_opt)
 demande = coalition.exprimer_demande_commune()
@@ -87,6 +87,6 @@ for fournisseur in fournisseurs:
 if resultats_negociation:
     meilleur = min(resultats_negociation.items(), key=lambda x: x[1]["prix"])
     id_gagnant, infos = meilleur
-    print(f"\n\U0001F3C6 Meilleur accord trouvé avec le fournisseur {id_gagnant} pour {infos['service']} à {infos['prix']}€")
+    print(f"\n Meilleur accord trouvé avec le fournisseur {id_gagnant} pour {infos['service']} à {infos['prix']}€")
 else:
-    print("\u274C Aucun accord accepté avec aucun fournisseur.")
+    print(" Aucun accord accepté avec aucun fournisseur.")

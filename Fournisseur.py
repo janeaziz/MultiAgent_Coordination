@@ -23,12 +23,12 @@ class Fournisseur(Agent):
         total_min = prix_min * nb_billets
 
         if prix_total_proposé >= total_min:
-            print(f"✅ Fournisseur accepte l'offre de {prix_total_proposé}€ (min accepté = {total_min}€)")
+            print(f" Fournisseur accepte l'offre de {prix_total_proposé}€ (min accepté = {total_min}€)")
         else:
-            print(f"❌ Fournisseur refuse : minimum = {total_min}€, proposition = {prix_total_proposé}€")
+            print(f" Fournisseur refuse : minimum = {total_min}€, proposition = {prix_total_proposé}€")
 
     def négocier_avec_coalition(self, service, nb_billets, prix_initial, prix_min, prix_représentant, coalition):
-        print(f"\n📨 Négociation entre Fournisseur (dur en affaires) et Représentant pour {nb_billets} billets ({service})")
+        print(f"\n Négociation entre Fournisseur (dur en affaires) et Représentant pour {nb_billets} billets ({service})")
         offre_fournisseur = prix_initial
         proposition = prix_représentant
         prix_min_total = prix_min * nb_billets
@@ -37,38 +37,38 @@ class Fournisseur(Agent):
         max_tours = 6
 
         while True:
-            print(f"\n🔁 Tour {tour}")
+            print(f"\n Tour {tour}")
             print(f"Fournisseur propose : {offre_fournisseur}€")
             print(f"Représentant propose : {proposition}€")
 
             if proposition >= offre_fournisseur:
-                print(f"✅ Accord trouvé à {proposition}€ !")
+                print(f" Accord trouvé à {proposition}€ !")
                 return proposition  # <- retour si accord immédiat
 
             if offre_fournisseur <= prix_min_total:
-                print(f"❌ Fournisseur refuse de descendre sous {prix_min_total}€ (prix min atteint)")
+                print(f" Fournisseur refuse de descendre sous {prix_min_total}€ (prix min atteint)")
                 return None  # <- refus ferme
 
             # Prévoir la future proposition du représentant
             prochaine_proposition = coalition.calculer_prochaine_offre()
 
             if prochaine_proposition is None:
-                print("⏳ Le représentant ne peut plus améliorer son offre (plafond atteint).")
+                print(" Le représentant ne peut plus améliorer son offre (plafond atteint).")
                 return None
 
 
             # Si le fournisseur propose déjà un meilleur prix, on accepte
             if offre_fournisseur <= prochaine_proposition:
-                print(f"✅ Accord trouvé à {offre_fournisseur}€ (avant nouvelle proposition du représentant) !")
+                print(f" Accord trouvé à {offre_fournisseur}€ (avant nouvelle proposition du représentant) !")
                 return offre_fournisseur  # <- retour si offre fournisseur est bonne
 
             # Sinon, on met à jour la proposition du représentant
             nouvelle_proposition = prochaine_proposition
             if nouvelle_proposition is None or coalition.tour_actuel >= coalition.nb_tours_max:
-                print("⏳ Nombre max de tours atteint ou offre impossible.")
+                print(" Nombre max de tours atteint ou offre impossible.")
                 return None  # <- échec de la négociation
 
-            print(f"🔁 Tour {tour + 1} : nouvelle proposition = {nouvelle_proposition}€")
+            print(f" Tour {tour + 1} : nouvelle proposition = {nouvelle_proposition}€")
             proposition = nouvelle_proposition
             coalition.offre_actuelle = nouvelle_proposition
             coalition.tour_actuel += 1
@@ -76,7 +76,7 @@ class Fournisseur(Agent):
             # Fournisseur baisse un peu sa propre proposition
             nouvelle_offre_fournisseur = round(offre_fournisseur * 0.95)
             if nouvelle_offre_fournisseur < prix_min_total:
-                print(f"❌ Fournisseur refuse de descendre sous {prix_min_total}€ (prix min atteint)")
+                print(f" Fournisseur refuse de descendre sous {prix_min_total}€ (prix min atteint)")
                 return None  # <- refus ferme
             offre_fournisseur = nouvelle_offre_fournisseur
             tour += 1

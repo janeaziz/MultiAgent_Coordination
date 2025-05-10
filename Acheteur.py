@@ -59,7 +59,7 @@ class Acheteur(Agent):
             return None
         
         if round(self.offre_actuelle * 1.05) > round(self.budget * 1.10):
-            print("⏳ Impossible d'augmenter davantage l'offre (plafond de +10% atteint).")
+            print(" Impossible d'augmenter davantage l'offre (plafond de +10% atteint).")
             return None
 
         nouvelle = min(round(self.offre_actuelle * 1.05), round(self.budget * 1.10))

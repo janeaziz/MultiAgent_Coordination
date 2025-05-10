@@ -12,7 +12,7 @@ class CoalitionAcheteurs:
     def contraintes_compatibles(self):
         destinations = {a.destination for a in self.acheteurs}
         if len(destinations) > 1:
-            print("❌ Destinations différentes, pas de coalition possible.")
+            print(" Destinations différentes, pas de coalition possible.")
             return False
         return True
 
@@ -24,7 +24,7 @@ class CoalitionAcheteurs:
         destination = self.acheteurs[0].destination
         nb_acheteurs = len(self.acheteurs)
 
-        print(f"\n📣 Coalition de {nb_acheteurs} acheteurs veut {nb_acheteurs} billets pour {destination} avec budget total {budget_total}€")
+        print(f"\n Coalition de {nb_acheteurs} acheteurs veut {nb_acheteurs} billets pour {destination} avec budget total {budget_total}€")
         return {
             "nb_billets": nb_acheteurs,
             "destination": destination,
@@ -36,7 +36,7 @@ class CoalitionAcheteurs:
 
     def négocier_groupe(self):
         if not self.offres:
-            print("⚠ Aucune offre à négocier.")
+            print(" Aucune offre à négocier.")
             return
 
         for service, prix_unitaire in self.offres.items():
@@ -44,13 +44,13 @@ class CoalitionAcheteurs:
             total = prix_unitaire * nb
             self.offre_initiale = total * 0.9  # propose 10% de moins
             self.offre_actuelle = self.offre_initiale
-            print(f"\n🤝 Le représentant propose {round(self.offre_actuelle)}€ au lieu de {total}€ pour {nb} billets ({service})")
+            print(f"\n Le représentant propose {round(self.offre_actuelle)}€ au lieu de {total}€ pour {nb} billets ({service})")
             return service, round(self.offre_actuelle), nb
 
     def ajuster_offre(self):
         """ Appelé à chaque tour pour augmenter l’offre (max +10%) """
         if self.tour_actuel >= self.nb_tours_max:
-            print("⏳ Le représentant a atteint le nombre max de tentatives.")
+            print(" Le représentant a atteint le nombre max de tentatives.")
             return None
 
         nouvelle_offre = min(
@@ -60,7 +60,7 @@ class CoalitionAcheteurs:
 
         self.tour_actuel += 1
         self.offre_actuelle = round(nouvelle_offre)
-        print(f"🔄 Tour {self.tour_actuel} : nouvelle proposition = {self.offre_actuelle}€")
+        print(f" Tour {self.tour_actuel} : nouvelle proposition = {self.offre_actuelle}€")
         return self.offre_actuelle
 
     def calculer_prochaine_offre(self):
